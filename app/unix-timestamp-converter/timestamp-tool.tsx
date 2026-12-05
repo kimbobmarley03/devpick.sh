@@ -7,7 +7,12 @@ import { ToolLayout } from "@/components/tool-layout";
 import { CopyButton } from "@/components/copy-button";
 import { RefreshCw } from "lucide-react";
 
-export function TimestampTool() {
+interface TimestampContentProps {
+  faq: { question: string; answer: string }[];
+  howToSteps: string[];
+}
+
+export function TimestampTool({ faq, howToSteps }: TimestampContentProps) {
   useWebMCP({
     name: "convertTimestamp",
     description: "Convert between Unix timestamps and dates",
@@ -92,6 +97,28 @@ export function TimestampTool() {
       title="Unix Timestamp & Epoch Converter"
       description="Convert between Unix/epoch timestamps and human-readable dates. Enter a timestamp or pick a date."
     >
+      {/* Answer: what a Unix timestamp is */}
+      <section className="mb-6">
+        <h2 className="text-lg font-semibold text-text-primary mb-3">What is a Unix timestamp?</h2>
+        <div className="space-y-3 text-sm text-text-secondary leading-relaxed">
+          <p>
+            A Unix timestamp is the number of seconds since January 1, 1970 at 00:00:00 UTC, not counting leap
+            seconds. It is also called epoch time. A timestamp in seconds today is 10 digits long, and a
+            13-digit timestamp is milliseconds. The live current value is in the clock below.
+          </p>
+          <p>
+            Example: <code className="font-mono text-[13px]">1767225600</code> is January 1, 2026 at
+            00:00:00 UTC.
+          </p>
+        </div>
+        <h3 className="text-sm font-semibold text-text-primary mt-4 mb-2">How to convert a Unix timestamp to a date</h3>
+        <ol className="space-y-2 text-sm text-text-secondary leading-relaxed list-decimal list-inside">
+          {howToSteps.map((step, i) => (
+            <li key={i}>{step}</li>
+          ))}
+        </ol>
+      </section>
+
       {/* Live clock */}
       <div className="bg-card-bg border border-card-border rounded-xl p-5 mb-6">
         <div className="flex items-center gap-2 mb-3">
@@ -170,6 +197,21 @@ export function TimestampTool() {
           )}
         </div>
       </div>
+      {/* FAQ Section (matches the FAQPage structured data) */}
+      <div className="mt-10 pt-6 border-t border-border-subtle">
+        <h2 className="text-lg font-semibold text-text-primary mb-4">Frequently Asked Questions</h2>
+        <div className="space-y-4">
+          {faq.map((item, i) => (
+            <details key={i} className="group">
+              <summary className="cursor-pointer text-sm font-medium text-text-secondary hover:text-text-primary">
+                {item.question}
+              </summary>
+              <p className="mt-2 text-sm text-text-dimmed pl-4">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
       {/* Related Tools */}
       <div className="mt-8 pt-6 border-t border-border-subtle">
         <h2 className="text-sm font-semibold text-text-secondary mb-3">Related Tools</h2>
