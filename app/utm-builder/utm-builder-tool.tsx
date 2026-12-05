@@ -185,7 +185,12 @@ function HighlightedUrl({ url, base }: { url: string; base: string }) {
   );
 }
 
-export function UtmBuilderTool() {
+interface UtmBuilderContentProps {
+  faq: { question: string; answer: string }[];
+  howToSteps: string[];
+}
+
+export function UtmBuilderTool({ faq, howToSteps }: UtmBuilderContentProps) {
   const [mode, setMode] = useState<"single" | "bulk">("single");
   const [state, setState] = useState<ToolState>(readStateFromUrl);
   const [bulkInput, setBulkInput] = useState("");
@@ -256,6 +261,34 @@ export function UtmBuilderTool() {
       title="UTM Builder"
       description="Build campaign tracking URLs with UTM parameters for Google Analytics, GA4, and any analytics platform. Every build gets a shareable link."
     >
+      {/* Answer: what a UTM builder does */}
+      <section className="mb-6">
+        <h2 className="text-lg font-semibold text-text-primary mb-3">What does a UTM builder do?</h2>
+        <div className="space-y-3 text-sm text-text-secondary leading-relaxed">
+          <p>
+            A UTM builder adds tracking tags to a URL so analytics can tell where traffic came from. It appends{" "}
+            <code className="font-mono text-[13px]">utm_source</code>,{" "}
+            <code className="font-mono text-[13px]">utm_medium</code>, and{" "}
+            <code className="font-mono text-[13px]">utm_campaign</code>, plus optional{" "}
+            <code className="font-mono text-[13px]">utm_term</code> and{" "}
+            <code className="font-mono text-[13px]">utm_content</code>, to the address you already have.
+          </p>
+          <p>
+            A tagged URL looks like this:{" "}
+            <code className="font-mono text-[13px] break-all">
+              https://example.com/landing?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=spring_sale
+            </code>
+            . In GA4 it shows up under Reports, Acquisition, Traffic acquisition.
+          </p>
+        </div>
+        <h3 className="text-sm font-semibold text-text-primary mt-4 mb-2">How to build a UTM link</h3>
+        <ol className="space-y-2 text-sm text-text-secondary leading-relaxed list-decimal list-inside">
+          {howToSteps.map((step, i) => (
+            <li key={i}>{step}</li>
+          ))}
+        </ol>
+      </section>
+
       {/* Mode tabs */}
       <div className="flex gap-1 mb-5 p-1 rounded-lg bg-surface-subtle border border-border-subtle w-fit">
         {(["single", "bulk"] as const).map((m) => (
@@ -506,29 +539,20 @@ export function UtmBuilderTool() {
         </ul>
       </section>
 
-      <section className="mt-6 bg-card-bg border border-card-border rounded-xl overflow-hidden">
-        <div className="px-5 py-3 border-b border-border-subtle bg-surface-subtle">
-          <h2 className="text-sm font-semibold text-text-secondary font-mono uppercase tracking-wide">Questions people usually have</h2>
+      {/* FAQ Section (matches the FAQPage structured data) */}
+      <div className="mt-10 pt-6 border-t border-border-subtle">
+        <h2 className="text-lg font-semibold text-text-primary mb-4">Frequently Asked Questions</h2>
+        <div className="space-y-4">
+          {faq.map((item, i) => (
+            <details key={i} className="group">
+              <summary className="cursor-pointer text-sm font-medium text-text-secondary hover:text-text-primary">
+                {item.question}
+              </summary>
+              <p className="mt-2 text-sm text-text-dimmed pl-4">{item.answer}</p>
+            </details>
+          ))}
         </div>
-        <div className="p-5 space-y-4 text-xs text-text-secondary leading-relaxed">
-          <div>
-            <h3 className="text-text-primary font-semibold mb-1">What is the difference between utm_source and utm_medium?</h3>
-            <p><code>utm_source</code> tells you where the click came from, like google, linkedin, or newsletter. <code>utm_medium</code> tells you the channel type, like cpc, email, social, or referral.</p>
-          </div>
-          <div>
-            <h3 className="text-text-primary font-semibold mb-1">Can I use UTM links in QR codes?</h3>
-            <p>Yes. Add the UTM tags first, then turn the final URL into a QR code. That lets you measure scans from flyers, events, packaging, or in-store promos inside GA4.</p>
-          </div>
-          <div>
-            <h3 className="text-text-primary font-semibold mb-1">Should I use UTM parameters on internal links?</h3>
-            <p>No. UTM tags are for external campaign links. Putting them on internal site links can overwrite the original session source and make attribution messier.</p>
-          </div>
-          <div>
-            <h3 className="text-text-primary font-semibold mb-1">Do I need every UTM field?</h3>
-            <p>No. In practice, source, medium, and campaign are the core fields. Term and content are optional, but useful when you want to compare keywords, creatives, or button variations.</p>
-          </div>
-        </div>
-      </section>
+      </div>
 
       {/* Related Tools */}
       <div className="mt-8 pt-6 border-t border-border-subtle">
